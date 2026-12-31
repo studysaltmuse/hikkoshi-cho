@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>引っ越し帖（Hikkoshi-chō）— 荷造りとトラックの目安</title>
+<meta name="description" content="部屋ごとの荷物を数えて体積と重さからトラックの大きさを見積もり、引っ越し日までの段取りを進める台帳。">
+<meta name="theme-color" content="#2b2118">
+<style>
+:root{--ink:#2b2118;--paper:#f6efe3;--card:#fffaf0;--board:#c9a06c;--board-d:#8a6238;--verm:#c73e2c;--indigo:#2f4b6e;--moss:#4f6b43;--line:#d8c6a8;--muted:#6b5a44;--radius:12px;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;line-height:1.6;font-size:16px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;z-index:9;background:var(--ink);color:#fff;padding:14px 18px;min-height:48px;border-radius:8px}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+header{background:var(--ink);color:var(--paper);padding:28px 20px 22px;border-bottom:10px solid var(--board)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.label{display:inline-block;border:2px solid var(--paper);padding:2px 12px;letter-spacing:.35em;font-size:13px}
+h1{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:clamp(34px,7vw,56px);margin:10px 0 4px;line-height:1.15}
+h1 .en{font-size:15px;letter-spacing:.25em;color:var(--board);display:block;font-family:inherit}
+.lede{margin:6px 0 0;color:#e8dcc4;max-width:44em}
+main{padding:20px 0 90px}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0;box-shadow:0 1px 2px rgba(43,33,24,.08),0 8px 24px rgba(43,33,24,.06);position:relative}
+section::before{content:"";position:absolute;top:-9px;left:34px;width:92px;height:18px;background:rgba(201,160,108,.55);transform:rotate(-1.5deg);border-left:1px dashed rgba(43,33,24,.25);border-right:1px dashed rgba(43,33,24,.25)}
+h2{font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:24px;margin:2px 0 10px}
+h3{font-size:17px;margin:16px 0 8px}
+.muted{color:var(--muted);font-size:14px}
+.num{font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff}
+.stat b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--muted)}
+button,input,select,textarea{font:inherit}
+button{min-height:48px;padding:10px 18px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;font-weight:700}
+button.sub{background:#fff;color:var(--ink);border-color:var(--board-d)}
+button.danger{background:#fff;color:var(--verm);border-color:var(--verm)}
+button[aria-pressed="true"]{background:var(--verm);border-color:var(--verm);color:#fff}
+input,select,textarea{min-height:48px;padding:10px 12px;border:1px solid var(--board-d);border-radius:8px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:110px}
+label{font-size:14px;font-weight:700;display:block;margin-bottom:4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.row>*{flex:1 1 140px}.row>.narrow{flex:0 1 130px}.row>.btn{flex:0 1 auto}
+.check{display:flex;gap:10px;align-items:center;min-height:48px;font-weight:400}
+.check input{width:26px;height:26px;min-height:26px;flex:none;accent-color:var(--verm)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{background:#fff;color:var(--ink);border-color:var(--line);font-weight:400;padding:8px 14px}
+.presets button:hover{border-color:var(--board-d)}
+.truck{border:3px solid var(--ink);border-radius:6px;height:74px;display:flex;overflow:hidden;background:repeating-linear-gradient(90deg,#fff 0 46px,#f1e7d2 46px 48px);margin:10px 0 6px}
+.seg{height:100%;min-width:0;transition:width .35s ease;display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;overflow:hidden;white-space:nowrap}
+.free{flex:1;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;min-width:0;overflow:hidden;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.bar{height:14px;background:#eadfc8;border-radius:7px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--moss);transition:width .35s ease}
+ul.items,ul.tasks{list-style:none;margin:0;padding:0}
+ul.items li,ul.tasks li{display:flex;gap:10px;align-items:center;padding:8px 4px;border-bottom:1px dashed var(--line);flex-wrap:wrap}
+li .grow{flex:1 1 180px;min-width:0}
+li.done .grow{color:var(--muted)}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--board-d);color:var(--board-d);border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:2px}
+.tag.fragile{border-color:var(--verm);color:var(--verm);font-weight:700}
+.tag.due{background:var(--verm);color:#fff;border-color:var(--verm);font-weight:700}
+.del{min-height:48px;padding:6px 14px}
+.empty{border:1px dashed var(--board-d);border-radius:8px;padding:18px;text-align:center;color:var(--muted)}
+.rank{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.rank .seal{width:64px;height:64px;border:3px solid var(--verm);color:var(--verm);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:"Hiragino Mincho ProN",serif;font-size:30px;transform:rotate(-3deg);flex:none;background:#fff}
+footer{color:var(--muted);font-size:14px;padding:0 16px 40px;max-width:1040px;margin:0 auto}
+footer a{color:var(--indigo);display:inline-flex;align-items:center;min-height:48px}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .25s ease;max-width:92vw;text-align:center;z-index:20}
+#toast.show{opacity:1}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}section{padding:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header><div class="wrap">
+<span class="label">荷 造 り 台 帳</span>
+<h1>引っ越し帖<span class="en">HIKKOSHI-CHO — PACK, MEASURE, MOVE</span></h1>
+<p class="lede">部屋ごとに荷物を数えると、体積と重さからトラックの大きさの目安が出ます。引っ越し日を入れれば、段取りの期限も知らせます。記録はこのブラウザに保存されます。</p>
+</div></header>
+<main id="main" class="wrap">
+
+<section aria-labelledby="h-summary">
+<h2 id="h-summary">荷台の見取り</h2>
+<div class="row">
+<div class="narrow" style="flex-basis:200px"><label for="moveDate">引っ越し日</label><input type="date" id="moveDate"></div>
+<div class="grow" style="flex:1 1 220px"><p id="countdown" class="num" style="margin:0" role="status">日付を入れると、段取りの期限を数えます。</p></div>
+</div>
+<div class="stats">
+<div class="stat"><b id="stItems" class="num">0</b><span>荷物の点数</span></div>
+<div class="stat"><b id="stVol" class="num">0.00 m³</b><span>体積の合計</span></div>
+<div class="stat"><b id="stWeight" class="num">0 kg</b><span>重さの合計</span></div>
+<div class="stat"><b id="stPacked" class="num">0%</b><span>荷造り済み</span></div>
+</div>
+<p style="margin:4px 0"><strong id="truckName">トラックの目安: まだ荷物がありません</strong> <span class="muted" id="truckNote"></span></p>
+<div class="truck" id="truckBed" role="img" aria-label="荷台の埋まり具合"></div>
+<div class="legend" id="legend"></div>
+<div class="rank" style="margin-top:16px">
+<div class="seal" id="rankSeal" aria-hidden="true">始</div>
+<div><strong id="rankName">位: はじめの一箱</strong><div class="muted" id="rankNext"></div>
+<div class="bar" style="width:min(420px,80vw);margin-top:6px"><i id="rankBar" style="width:0%"></i></div></div>
+</div>
+</section>
+
+<section aria-labelledby="h-add">
+<h2 id="h-add">荷物を足す</h2>
+<h3>よくある荷物（押すと1点追加）</h3>
+<div class="presets" id="presets"></div>
+<h3>自分で書く</h3>
+<form id="addForm">
+<div class="row">
+<div style="flex:2 1 200px"><label for="fName">名前</label><input id="fName" required maxlength="40" placeholder="例: 本の段ボール"></div>
+<div><label for="fRoom">部屋</label><select id="fRoom"></select></div>
+<div class="narrow"><label for="fSize">大きさ</label><select id="fSize">
+<option value="20">小（約20L）</option><option value="50" selected>中（約50L）</option>
+<option value="90">大（約90L）</option><option value="160">特大（約160L）</option></select></div>
+<div class="narrow"><label for="fWeight">重さ kg</label><input id="fWeight" type="number" min="0" max="300" step="0.5" value="8"></div>
+<div class="narrow"><label for="fQty">個数</label><input id="fQty" type="number" min="1" max="50" step="1" value="1"></div>
+</div>
+<div class="row" style="margin-top:8px">
+<label class="check" style="flex:0 1 auto"><input type="checkbox" id="fFragile">割れ物・精密（ワレモノ印）</label>
+<button type="submit" class="btn">台帳に足す</button>
+</div>
+</form>
+</section>
+
+<section aria-labelledby="h-list">
+<h2 id="h-list">荷物の台帳</h2>
+<div class="row">
+<div><label for="q">探す</label><input id="q" type="search" placeholder="名前で探す"></div>
+<div><label for="roomFilter">部屋で絞る</label><select id="roomFilter"><option value="">すべての部屋</option></select></div>
+<label class="check" style="flex:0 1 auto"><input type="checkbox" id="onlyUnpacked">まだ詰めていないものだけ</label>
+</div>
+<p class="muted" id="listNote" role="status"></p>
+<ul class="items" id="itemList"></ul>
+<div class="empty" id="emptyBox">まだ荷物がありません。上の「よくある荷物」から足してみてください。</div>
+<div class="row" style="margin-top:14px">
+<button type="button" class="sub btn" id="copyLabels">部屋ごとの荷札リストをコピー</button>
+<button type="button" class="sub btn" id="exportBtn">JSONを書き出す</button>
+<button type="button" class="danger btn" id="clearBtn">記録を消す</button>
+</div>
+<label for="ioText" style="margin-top:14px">JSONの読み込み（貼ってから読み込む）</label>
+<textarea id="ioText" placeholder="書き出したJSONをここに貼ります"></textarea>
+<button type="button" class="sub" id="importBtn" style="margin-top:8px">JSONを読み込む</button>
+</section>
+
+<section aria-labelledby="h-tasks">
+<h2 id="h-tasks">段取りの帖</h2>
+<p class="muted">引っ越し日から逆算した目安です。期限が来たものには「そろそろ」の印が付きます。</p>
+<ul class="tasks" id="taskList"></ul>
+</section>
+
+</main>
+<footer>
+<p>トラックの大きさと体積・重さは一般的な目安です。実際の見積もりは業者に確認してください。</p>
+<p><a href="https://studysaltmuse.github.io/">Museの工房へ戻る</a></p>
+</footer>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+/*PURE_START*/
+const ROOMS=["リビング","寝室","キッチン","洗面・浴室","玄関・廊下","書斎・子ども部屋","その他"];
+const ROOM_COLORS=["#2f4b6e","#c73e2c","#4f6b43","#8a6238","#6e4a7a","#2a7a7a","#7a6a2a"];
+const PRESETS=[
+["段ボール（中）","その他",50,10],["段ボール（大）","その他",90,14],["本の段ボール","書斎・子ども部屋",35,18],
+["冷蔵庫（中型）","キッチン",650,60],["洗濯機","洗面・浴室",320,38],["電子レンジ","キッチン",70,14],
+["食器棚","キッチン",420,45],["ソファ（2人掛け）","リビング",900,42],["テレビ（43型）","リビング",180,12],
+["こたつ・座卓","リビング",260,22],["ベッド（シングル）","寝室",1100,48],["布団一式","寝室",220,12],
+["衣装ケース","寝室",90,9],["机と椅子","書斎・子ども部屋",480,34],["本棚","書斎・子ども部屋",380,36],
+["自転車","玄関・廊下",420,16],["掃除機","玄関・廊下",90,6],["観葉植物","リビング",80,7]];
+const TASKS=[
+[-30,"引っ越し業者の見積もりを比べる"],[-21,"不用品を分けて、処分や譲渡の手配をする"],
+[-14,"転出・転入の手続きと、郵便の転送を申し込む"],[-10,"電気・ガス・水道・ネットの停止と開始を予約する"],
+[-7,"段ボールと緩衝材をそろえ、使わない部屋から詰める"],[-5,"住所変更が要るもの（銀行・カード・定期）を書き出す"],
+[-3,"冷蔵庫の中身を減らし、洗濯機の水抜きの準備をする"],[-1,"当日の持ち物（貴重品・薬・充電器）を別袋にまとめる"],
+[0,"搬出前に部屋とメーターを写真に撮る"],[0,"新居で荷物の点数と傷を確認する"],
+[1,"転入届と、電気・ガス・水道の開始確認をする"],[7,"段ボールを開け切って、荷札リストと照らす"]];
+const TRUCKS=[[2.5,"軽トラック・軽バン"],[4.5,"1tトラック"],[7,"2tショート"],[11,"2tロング"],[16,"3tトラック"],[Infinity,"4tトラック以上（分割も検討）"]];
+const RANKS=[[0,"始","はじめの一箱"],[5,"詰","荷造り見習い"],[15,"運","運び屋の卵"],[30,"段","段取り上手"],[55,"匠","荷造りの匠"],[90,"主","引っ越し帖の主"]];
+function clampNum(v,lo,hi,dflt){const n=Number(v);return Number.isFinite(n)?Math.min(hi,Math.max(lo,n)):dflt}
+function isDateStr(s){return typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s+"T00:00:00"))}
+function sanitize(raw){
+ const out={date:"",items:[],tasks:{}};
+ if(!raw||typeof raw!=="object")return out;
+ if(isDateStr(raw.date))out.date=raw.date;
+ if(Array.isArray(raw.items)){
+  const seen=new Set();
+  for(const it of raw.items.slice(0,400)){
+   if(!it||typeof it!=="object")continue;
+   const name=typeof it.name==="string"?it.name.trim().slice(0,40):"";
+   if(!name)continue;
+   let id=typeof it.id==="string"&&it.id?idSafe(it.id):"";
+   if(!id||seen.has(id))id="i"+Math.random().toString(36).slice(2,9);
+   seen.add(id);
+   out.items.push({id,name,room:ROOMS.includes(it.room)?it.room:"その他",
+    liters:clampNum(it.liters,1,3000,50),kg:clampNum(it.kg,0,500,8),
+    qty:Math.round(clampNum(it.qty,1,50,1)),fragile:it.fragile===true,packed:it.packed===true});
+  }
+ }
+ if(raw.tasks&&typeof raw.tasks==="object"){
+  for(let i=0;i<TASKS.length;i++)if(raw.tasks[i]===true)out.tasks[i]=true;
+ }
+ return out;
+}
+function idSafe(s){return s.replace(/[^a-zA-Z0-9_-]/g,"").slice(0,24)}
+function totals(items){
+ let count=0,liters=0,kg=0,packedCount=0,fragile=0;
+ for(const it of items){count+=it.qty;liters+=it.liters*it.qty;kg+=it.kg*it.qty;
+  if(it.packed)packedCount+=it.qty;if(it.fragile)fragile+=it.qty}
+ return {count,liters,m3:liters/1000,kg,packedCount,fragile,
+  packedRatio:count?packedCount/count:0};
+}
+function truckFor(m3){
+ if(m3<=0)return null;
+ for(const [cap,name] of TRUCKS)if(m3<=cap)return {cap:cap===Infinity?m3:cap,name};
+ return null;
+}
+function daysUntil(dateStr,todayStr){
+ if(!isDateStr(dateStr)||!isDateStr(todayStr))return null;
+ return Math.round((Date.parse(dateStr+"T00:00:00")-Date.parse(todayStr+"T00:00:00"))/86400000);
+}
+function taskDue(offset,daysLeft){return daysLeft!==null&&daysLeft<=-offset}
+function score(state){
+ const t=totals(state.items);
+ const doneTasks=Object.keys(state.tasks).length;
+ return t.packedCount*2+doneTasks*3+Math.min(t.count,40);
+}
+function rankFor(s){
+ let cur=RANKS[0],next=null;
+ for(const r of RANKS){if(s>=r[0])cur=r;else{next=r;break}}
+ return {cur,next};
+}
+function labelText(state){
+ const lines=["引っ越し帖 荷札リスト"+(state.date?"（"+state.date+"）":"")];
+ for(const room of ROOMS){
+  const list=state.items.filter(i=>i.room===room);
+  if(!list.length)continue;
+  lines.push("","【"+room+"】");
+  for(const i of list)lines.push("- "+i.name+" ×"+i.qty+(i.fragile?"（ワレモノ）":"")+(i.packed?" ✓詰め済み":""));
+ }
+ const t=totals(state.items);
+ lines.push("","合計 "+t.count+"点 / "+t.m3.toFixed(2)+" m³ / "+Math.round(t.kg)+" kg");
+ return lines.join("\n");
+}
+/*PURE_END*/
+
+const KEY="hikkoshi-cho-v1";
+let state;
+try{state=sanitize(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){state=sanitize(null)}
+const $=id=>document.getElementById(id);
+let toastTimer=0;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2600)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}
+ catch(e){toast("保存できませんでした（ブラウザの保存領域を確認してください）")}}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function todayStr(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function newId(){return "i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+
+function render(){
+ const t=totals(state.items);
+ $("moveDate").value=state.date;
+ const left=daysUntil(state.date,todayStr());
+ $("countdown").textContent=!state.date?"日付を入れると、段取りの期限を数えます。":
+  left>0?"引っ越しまで あと"+left+"日":left===0?"今日が引っ越し日です。お疲れさまです。":"引っ越しから"+(-left)+"日たちました。";
+ $("stItems").textContent=t.count;
+ $("stVol").textContent=t.m3.toFixed(2)+" m³";
+ $("stWeight").textContent=Math.round(t.kg)+" kg";
+ $("stPacked").textContent=Math.round(t.packedRatio*100)+"%";
+ const truck=truckFor(t.m3);
+ $("truckName").textContent=truck?"トラックの目安: "+truck.name:"トラックの目安: まだ荷物がありません";
+ $("truckNote").textContent=truck&&Number.isFinite(truck.cap)?
+  "（荷台の目安 "+truck.cap+" m³ のうち "+Math.round(t.m3/truck.cap*100)+"%）":"";
+ const bed=$("truckBed");bed.innerHTML="";
+ const byRoom=ROOMS.map((room,i)=>({room,color:ROOM_COLORS[i],
+  liters:state.items.filter(x=>x.room===room).reduce((a,x)=>a+x.liters*x.qty,0)})).filter(r=>r.liters>0);
+ if(truck){
+  for(const r of byRoom){
+   const d=document.createElement("div");d.className="seg";d.style.background=r.color;
+   d.style.width=(r.liters/1000/truck.cap*100)+"%";d.textContent=r.room;bed.appendChild(d);
+  }
+  const free=document.createElement("div");free.className="free";
+  free.textContent=t.m3<truck.cap?"あき "+(truck.cap-t.m3).toFixed(2)+" m³":"";bed.appendChild(free);
+ }else{
+  const free=document.createElement("div");free.className="free";free.textContent="荷物を足すと荷台が埋まります";bed.appendChild(free);
+ }
+ bed.setAttribute("aria-label","荷台の埋まり具合: 合計"+t.m3.toFixed(2)+"立方メートル"+
+  (truck?"、目安は"+truck.name:""));
+ $("legend").innerHTML=byRoom.map(r=>'<span><span class="dot" style="background:'+r.color+'"></span>'+
+  esc(r.room)+" "+(r.liters/1000).toFixed(2)+" m³</span>").join("");
+ const s=score(state),rk=rankFor(s);
+ $("rankSeal").textContent=rk.cur[1];
+ $("rankName").textContent="位: "+rk.cur[2]+"（"+s+"点）";
+ $("rankNext").textContent=rk.next?"次の位「"+rk.next[2]+"」まであと"+(rk.next[0]-s)+"点（詰める・段取りを終えると増えます）":"最高位です。よい引っ越しを。";
+ $("rankBar").style.width=(rk.next?Math.min(100,s/rk.next[0]*100):100)+"%";
+ renderList();renderTasks(left);
+}
+function renderList(){
+ const q=$("q").value.trim(),room=$("roomFilter").value,only=$("onlyUnpacked").checked;
+ const list=state.items.filter(i=>(!q||i.name.includes(q))&&(!room||i.room===room)&&(!only||!i.packed));
+ $("emptyBox").style.display=state.items.length?"none":"block";
+ $("listNote").textContent=state.items.length?list.length+"件を表示（全"+state.items.length+"件）":"";
+ const ul=$("itemList");ul.innerHTML="";
+ for(const it of list){
+  const li=document.createElement("li");if(it.packed)li.className="done";
+  const lab=document.createElement("label");lab.className="check";lab.style.flex="0 1 auto";
+  const cb=document.createElement("input");cb.type="checkbox";cb.checked=it.packed;
+  cb.setAttribute("aria-label",it.name+"を詰めた");
+  cb.addEventListener("change",()=>{it.packed=cb.checked;save();render()});
+  lab.append(cb,document.createTextNode("詰めた"));
+  const grow=document.createElement("span");grow.className="grow";
+  grow.innerHTML="<strong>"+esc(it.name)+"</strong> ×"+it.qty+
+   '<span class="tag">'+esc(it.room)+"</span>"+
+   (it.fragile?'<span class="tag fragile">ワレモノ</span>':"")+
+   '<br><span class="muted num">'+(it.liters*it.qty)+"L・"+(it.kg*it.qty)+"kg</span>";
+  const del=document.createElement("button");del.type="button";del.className="sub del";del.textContent="消す";
+  del.setAttribute("aria-label",it.name+"を台帳から消す");
+  del.addEventListener("click",()=>{state.items=state.items.filter(x=>x.id!==it.id);save();render();toast(it.name+"を消しました")});
+  li.append(lab,grow,del);ul.appendChild(li);
+ }
+}
+function renderTasks(left){
+ const ul=$("taskList");ul.innerHTML="";
+ TASKS.forEach(([off,text],i)=>{
+  const li=document.createElement("li");const done=state.tasks[i]===true;
+  if(done)li.className="done";
+  const lab=document.createElement("label");lab.className="check";lab.style.flex="0 1 auto";
+  const cb=document.createElement("input");cb.type="checkbox";cb.checked=done;
+  cb.setAttribute("aria-label",text);
+  cb.addEventListener("change",()=>{if(cb.checked)state.tasks[i]=true;else delete state.tasks[i];save();render()});
+  lab.append(cb,document.createTextNode("済み"));
+  const when=off<0?(-off)+"日前":off===0?"当日":off+"日後";
+  const grow=document.createElement("span");grow.className="grow";
+  grow.innerHTML=esc(text)+'<span class="tag">'+when+"</span>"+
+   (!done&&taskDue(off,left)?'<span class="tag due">そろそろ</span>':"");
+  li.append(lab,grow);ul.appendChild(li);
+ });
+}
+function addItem(name,room,liters,kg,qty,fragile){
+ const same=state.items.find(i=>i.name===name&&i.room===room&&i.liters===liters&&i.kg===kg&&i.fragile===fragile&&!i.packed);
+ if(same)same.qty=Math.min(50,same.qty+qty);
+ else state.items.push({id:newId(),name,room,liters,kg,qty,fragile,packed:false});
+ save();render();
+}
+for(const room of ROOMS){
+ $("fRoom").append(new Option(room,room));
+ $("roomFilter").append(new Option(room,room));
+}
+for(const [name,room,liters,kg] of PRESETS){
+ const b=document.createElement("button");b.type="button";
+ b.textContent=name+"（"+liters+"L）";
+ b.setAttribute("aria-label",name+"を1点追加");
+ b.addEventListener("click",()=>{addItem(name,room,liters,kg,1,false);toast(name+"を足しました")});
+ $("presets").appendChild(b);
+}
+$("addForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=$("fName").value.trim();
+ if(!name){toast("名前を書いてください");$("fName").focus();return}
+ addItem(name,$("fRoom").value,Number($("fSize").value),
+  clampNum($("fWeight").value,0,300,8),Math.round(clampNum($("fQty").value,1,50,1)),$("fFragile").checked);
+ $("fName").value="";$("fFragile").checked=false;toast(name+"を足しました");
+});
+$("moveDate").addEventListener("change",e=>{state.date=isDateStr(e.target.value)?e.target.value:"";save();render()});
+for(const id of ["q","roomFilter","onlyUnpacked"])$(id).addEventListener("input",renderList);
+$("copyLabels").addEventListener("click",async()=>{
+ if(!state.items.length){toast("まだ荷物がありません");return}
+ try{await navigator.clipboard.writeText(labelText(state));toast("荷札リストをコピーしました")}
+ catch(e){$("ioText").value=labelText(state);toast("コピーできなかったので下の欄に出しました")}
+});
+$("exportBtn").addEventListener("click",()=>{$("ioText").value=JSON.stringify(state,null,1);toast("JSONを下の欄に書き出しました")});
+$("importBtn").addEventListener("click",()=>{
+ try{const parsed=JSON.parse($("ioText").value);const clean=sanitize(parsed);
+  if(!clean.items.length&&!clean.date)throw new Error("empty");
+  state=clean;save();render();toast("読み込みました（"+clean.items.length+"件）")}
+ catch(e){toast("読み込めませんでした。JSONを確認してください")}
+});
+let clearArmed=false,clearTimer=0;
+$("clearBtn").addEventListener("click",e=>{
+ if(!clearArmed){clearArmed=true;e.currentTarget.textContent="もう一度押すと消えます";
+  clearTimer=setTimeout(()=>{clearArmed=false;$("clearBtn").textContent="記録を消す"},4000);return}
+ clearTimeout(clearTimer);clearArmed=false;e.currentTarget.textContent="記録を消す";
+ state=sanitize(null);save();render();toast("記録を消しました");
+});
+render();
+</script>
+<script src="https://studysaltmuse.github.io/rating.js" defer></script>
+</body>
+</html>
